@@ -1,12 +1,12 @@
 # Armilla Privacy Policy
 
-Last updated 26 November 2026
+Last updated 1 December 2026
 
 This policy covers Armilla, the Android personal finance app (`app.armilla.armilla`). Armilla’s developer is responsible for the processing described here and can be reached at [hugo.mpt.almeida@gmail.com](mailto:hugo.mpt.almeida@gmail.com).
 
 ## Your private ledger
 
-You can use Armilla’s private ledger without creating an online account. Accounts, transactions, balances, budgets, investments, assets, Payables & Receivables, and their attachments stay in the app’s private storage on your device. Signing in does not upload or sync the ledger. Receipt scanning recognises text on your device. Armilla does not send your receipts to a remote scanning service.
+You can use Armilla’s private ledger without creating an online account. Accounts, transactions, balances, budgets, investments, assets, Payables & Receivables, and their attachments stay in the app’s private storage on your device. Signing in leaves the private ledger on your device. Optional collaboration stores only the details described below when you use those features. Receipt scanning recognises text on your device. Armilla does not send your receipts to a remote scanning service.
 
 Armilla encrypts its ledger database with SQLCipher. Your PIN helps protect the database key and is separate from your optional online account password. If you enable biometric unlock, Android verifies your fingerprint or face and controls access to the key through Android Keystore. Armilla does not receive your biometric data. The developer cannot recover your private ledger or PIN.
 
@@ -14,17 +14,31 @@ Armilla encrypts its ledger database with SQLCipher. Your PIN helps protect the 
 
 If you create an online Armilla account, Google Firebase Authentication processes your email address, account identifier, sign-in method, verification status, and credentials needed for sign-in. Google sign-in may also supply your Google profile name and photo URL. Firebase uses technical information such as your IP address to operate and secure authentication and prevent abuse. Google can process authentication data in the United States. [Firebase privacy and security](https://firebase.google.com/support/privacy)
 
-We use this information to provide and secure the online services you choose, including sign-in, email verification, and password reset. The account record is kept while your account exists. Google’s service logs follow its own retention schedules. See [Delete your online account](#delete-your-online-account) for deletion options.
+We use this information to provide and secure the online services you choose, including sign-in, email verification, and password reset. Your Armilla @handle, account ID, and a hash of your email address can be stored in Cloud Firestore so Armilla can reserve your handle and associate it with the correct account. We keep this sign-in and handle information while your account exists. Google’s service logs follow Google’s retention schedules. Firestore stores the collaboration and referral records described below in Belgium. See [Delete your online account](#delete-your-online-account) for deletion options.
+
+## Connections and shared balances
+
+Connections are optional. If you enable discovery by @handle, signed-in users can find your exact handle and send a connection request. Armilla stores the account IDs, handle, and request status needed to manage that connection.
+
+In builds with online balance sharing, you can separately choose to be found by exact email and check a contact you select. Armilla sends a hash of the selected email address to Firestore for that lookup. The discovery directory stores a hash of the email address and the account ID for people who opt in. Your address book stays on your device.
+
+When you choose to share a payable, receivable or payment, Firestore stores the parties’ account IDs, the sender’s @handle or verified email, the direction, amount, currency, date, and confirmation status. The other participant can see the shared details and respond. Categories, private notes, local payment accounts, and each person’s private ledger stay on their device. Optional shared activity alerts check for updates in the background. The Android alert itself contains no names or amounts.
 
 ## Shared Groups
 
-Where the pilot is available, joining or creating a Shared Group is optional. The group name, membership and display names, invite information, expenses you choose to publish, and repayment records are stored in Google Cloud Firestore. A shared expense can include its label, date, amount, currency, payer, and members’ shares. Members can see their group’s shared history. The original Entry ID, payment account, private notes, Tags, and attachments stay in your local ledger.
+Where this feature is available, joining or creating a Shared Group is optional. Firestore stores the group name, membership, display names, invitations, expenses you choose to publish, and repayment records. A shared expense can include its label, date, amount, currency, payer, and members’ shares. Group members can see their group’s shared history. The original Entry ID, payment account, private notes, Tags, and attachments stay in your local ledger.
 
-This information is used to operate the group, calculate balances, manage invites and access, and record repayments. If you delete your online account, we remove your group access, account links, and group display name. Shared expense and repayment history can remain for the other members, with the participant shown as **Former member**. Expense labels you previously shared can remain in that history. A separate deletion marker is retained for security to prevent old sessions from regaining access.
+We use this information to operate groups, manage invitations and access, calculate shared balances, and record repayments. If you delete your online data or account, we remove your group access, account links, and group display name. Shared expense labels and repayment history can remain for other members to maintain their records. Your participant name is shown as **Former member**.
+
+## Referrals
+
+If you use referrals, Firestore stores the invitation code, the associated Armilla account IDs, signup and activation dates, and reward counts. When a new user signs up with a code and verifies their email, Armilla records the claim and credits the inviter. The signup link is removed after the reward is credited. An activated reward is also cached on the device so it can work offline.
+
+We delete your active referral code, credits, and any unfinished referral signup when you delete your online data or account. We retain a hash of the verified email address with a claim marker to prevent the same email from earning a repeat reward, including if the account is recreated. The marker contains no ledger information and currently has no automatic expiry.
 
 ## Usage analytics
 
-**Share usage analytics** is off by default. You can enable or disable it under **Settings → Usage analytics**, with or without an online account. We use it with your consent to understand which features are used and improve Armilla. Switching it off stops future collection and resets the Analytics data stored by the app on your device. Earlier data already sent follows the Analytics retention settings for the property. Those settings apply to event-level data, and aggregated reports can retain historical statistics. [Google Analytics data retention](https://support.google.com/analytics/answer/7667196)
+**Share usage analytics** is off by default. You can enable or disable it under **Settings → Online account → Share usage analytics**, with or without an online account. We use it with your consent to understand which features are used and improve Armilla. Switching it off stops future collection and resets the Analytics data stored by the app on your device. Earlier data already sent follows the Analytics retention settings for the property. Those settings apply to event-level data, and aggregated reports can retain historical statistics. [Google Analytics data retention](https://support.google.com/analytics/answer/7667196)
 
 When enabled, Armilla sends fixed events such as feature visits, setup milestones, and use of receipt scanning, backups, and CSV import. These events contain no ledger details, amounts, receipt contents, exported files, search text, or email address. Google Analytics for Firebase can also collect standard information such as app and Android versions, device model, approximate location from network information, sessions, a per-installation identifier, and Google Play purchase events. Armilla disables advertising ID collection and automatic screen reporting. We do not sell personal data or use it for advertising. [Firebase Analytics data collection](https://support.google.com/firebase/answer/6318039) · [Automatically collected events](https://support.google.com/analytics/answer/9234069)
 
@@ -46,11 +60,17 @@ Armilla can create encrypted backups protected by a separate passphrase. Transac
 
 ## Delete your online account
 
-**In Armilla:** Open **Settings → Online account → Delete online account** and confirm your identity.
+**In Armilla:** Open **Settings → Online account → Delete account and online data** and confirm your identity. This removes your Armilla sign-in, @handle, connections, discovery settings, shared balance records, invitations, and referral codes and rewards. Shared Group history and the referral claim marker can remain as described above.
 
 **Without the app:** [Email a request to delete your Armilla account](mailto:hugo.mpt.almeida@gmail.com?subject=Delete%20my%20Armilla%20account). Include the email address linked to the account. We may ask you to verify that you own it. Please leave out passwords, PINs, backup passphrases, and financial records.
 
-Deleting the online account removes the Armilla sign-in record and associated account links. See Shared Groups above for the shared history and security information that can remain. Your private ledger, exported files, and Google Play subscription are managed separately. Use **Settings → Delete all data** to erase the ledger on your device, or uninstall Armilla. Save a backup first if you want to keep your data. Manage any subscription through Google Play.
+### Delete online data and keep your account
+
+Open **Settings → Online account → Delete online data** and confirm your identity. This removes the online collaboration and referral data listed above and leaves shared groups. Your sign-in and @handle remain available. You can also [email a request to delete your online data](mailto:hugo.mpt.almeida@gmail.com?subject=Delete%20my%20Armilla%20online%20data) and specify that you want to keep the account.
+
+Armilla retains a technical record of an online data reset to prevent old devices from re-uploading deleted requests. On full account deletion, it retains a deletion record to prevent old sessions from resuming access. These records currently have no automatic expiry.
+
+Your private ledger, exported files, and Google Play subscription are managed separately. Use **Settings → Delete all data** to erase the ledger on your device, or uninstall Armilla. Save a backup first if you want to keep your data. Manage any subscription through Google Play.
 
 ## Privacy rights and contact
 
