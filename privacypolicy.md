@@ -1,12 +1,12 @@
 # Armilla Privacy Policy
 
-Last updated 1 December 2026
+Last updated 6 December 2026
 
 This policy covers Armilla, the Android personal finance app (`app.armilla.armilla`). Armilla’s developer is responsible for the processing described here and can be reached at [hugo.mpt.almeida@gmail.com](mailto:hugo.mpt.almeida@gmail.com).
 
 ## Your private ledger
 
-You can use Armilla’s private ledger without creating an online account. Accounts, transactions, balances, budgets, investments, assets, Payables & Receivables, and their attachments stay in the app’s private storage on your device. Signing in leaves the private ledger on your device. Optional collaboration stores only the details described below when you use those features. Receipt scanning recognises text on your device. Armilla does not send your receipts to a remote scanning service.
+You can use Armilla’s private ledger without creating an online account. Accounts, transactions, balances, budgets, investments, assets, Payables & Receivables, and their attachments stay in the app’s private storage on your device. Signing in leaves the private ledger on your device. If you choose to share records or connect a bank, the information described below leaves your device for those features. Receipt scanning recognises text on your device. Armilla does not send your receipts to a remote scanning service.
 
 Armilla encrypts its ledger database with SQLCipher. Your PIN helps protect the database key and is separate from your optional online account password. If you enable biometric unlock, Android verifies your fingerprint or face and controls access to the key through Android Keystore. Armilla does not receive your biometric data. The developer cannot recover your private ledger or PIN.
 
@@ -41,6 +41,16 @@ We delete your active referral code, credits, and any unfinished referral signup
 **Share usage analytics** is off by default. You can enable or disable it under **Settings → Online account → Share usage analytics**, with or without an online account. We use it with your consent to understand which features are used and improve Armilla. Switching it off stops future collection and resets the Analytics data stored by the app on your device. Earlier data already sent follows the Analytics retention settings for the property. Those settings apply to event-level data, and aggregated reports can retain historical statistics. [Google Analytics data retention](https://support.google.com/analytics/answer/7667196)
 
 When enabled, Armilla sends fixed events such as feature visits, setup milestones, and use of receipt scanning, backups, and CSV import. These events contain no ledger details, amounts, receipt contents, exported files, search text, or email address. Google Analytics for Firebase can also collect standard information such as app and Android versions, device model, approximate location from network information, sessions, a per-installation identifier, and Google Play purchase events. Armilla disables advertising ID collection and automatic screen reporting. We do not sell personal data or use it for advertising. [Firebase Analytics data collection](https://support.google.com/firebase/answer/6318039) · [Automatically collected events](https://support.google.com/analytics/answer/9234069)
+
+## Optional bank sync
+
+Bank sync is read-only. If you use Armilla Connected, you can choose a supported bank, authorise access with the bank and select an account. You start each refresh. Armilla uses [YAXI](https://yaxi.tech/) to retrieve account details, booked balances and recent transactions. You can continue using your ledger without connecting a bank.
+
+**What leaves your phone.** Armilla sends your sign-in token and Google Play purchase token to Armilla’s services hosted on Cloudflare to verify your account and subscription with Firebase and Google Play. When you request transaction history, the bank sync service also receives the selected account’s full IBAN, currency and requested start date to sign a read-only request. It does not store the IBAN in its usage records. To enforce monthly limits, it stores a hash of your Armilla user ID, the month and a request count. It clears older months when it next reserves a request in a new month.
+
+**Bank access and diagnostics.** You sign in with your bank. YAXI processes banking data in an isolated computing environment and returns the results to your device. Armilla’s billing and bank sync servers do not receive your bank login credentials, balances or transaction history. YAXI creates a temporary encrypted diagnostic archive for each call. It may contain personal data. Sharing an archive with YAXI for support requires your informed consent. YAXI deletes shared archives when the issue is resolved or within 14 days, whichever comes first. See [YAXI’s diagnostic documentation](https://docs.yaxi.tech/diagnostics.html).
+
+**On your device.** If you link a bank account, the encrypted ledger remembers the bank name and ID, a hash based on the IBAN and currency, the last four characters of the IBAN, the linked Armilla account and review progress. Where imports are available, you review and confirm which transactions to save. Unlinking removes the saved link. It leaves imported Entries in your ledger and any bank authorisation in place. To revoke access, use your bank’s authorisation settings or contact your bank.
 
 ## Exchange rates and market prices
 
