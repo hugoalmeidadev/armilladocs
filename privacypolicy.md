@@ -1,6 +1,6 @@
 # Armilla Privacy Policy
 
-Last updated 6 December 2026
+Last updated 6 December 2026 (Armilla 0.16.0)
 
 This policy covers Armilla, the Android personal finance app (`app.armilla.armilla`). Armilla’s developer is responsible for the processing described here and can be reached at [hugo.mpt.almeida@gmail.com](mailto:hugo.mpt.almeida@gmail.com).
 
@@ -29,6 +29,16 @@ When you choose to share a payable, receivable or payment, Firestore stores the 
 Where this feature is available, joining or creating a Shared Group is optional. Firestore stores the group name, membership, display names, invitations, expenses you choose to publish, and repayment records. A shared expense can include its label, date, amount, currency, payer, and members’ shares. Group members can see their group’s shared history. The original Entry ID, payment account, private notes, Tags, and attachments stay in your local ledger.
 
 We use this information to operate groups, manage invitations and access, calculate shared balances, and record repayments. If you delete your online data or account, we remove your group access, account links, and group display name. Shared expense labels and repayment history can remain for other members to maintain their records. Your participant name is shown as **Former member**.
+
+## Household finance
+
+You can manage a household on your device. If you invite someone or join an online household, Armilla uses Cloud Firestore to manage access and keep shared information in sync. It stores the household name, account and member IDs, display names, roles, and invitation details. Invitees can see the household name and who invited them. Invitations expire after 24 hours.
+
+**What members can see.** When you share a household account, members can see its name, currency, opening balance, ownership rules and shares, and the history made available for that account. While sharing is active, eligible new movements and corrections can sync automatically. Shared records can include the date, time, amount, transaction type, member attribution, and amounts used to calculate household income and spending. Armilla uses references specific to the shared account to match records and avoid duplicates. Private descriptions, payees, categories, original bank references, and receipt images are excluded from this sync.
+
+The household owner can also share a plan with a currency, spending limit, goal names, targets, amounts allocated, deadlines, and planned contributions by member. Current members, including people who join later, can see shared information. Joining a household does not give others access to your entire private ledger.
+
+**Leaving and deletion.** Leaving or deleting your online data or account removes your membership, display name, and account link. Shared account records and past contributions can remain available to the remaining members until the account is unshared. If you are the last member, you must stop sharing all household accounts before leaving or completing deletion. Removing access cannot erase records already saved in another member’s own ledger.
 
 ## Referrals
 
@@ -64,19 +74,27 @@ Bank sync is read-only. If you use Armilla Connected, you can choose a supported
 - **Network access and billing.** Supported builds use Internet access for the online features described above. Armilla checks connectivity for Play purchase verification. Google Play handles purchases, subscriptions, and payment details. Armilla receives purchase and entitlement information needed to enable or restore paid access. Google Play also handles its own installation and diagnostics data. [Google Privacy Policy](https://policies.google.com/privacy)
 - **Feedback.** Contact Armilla opens an email draft in your email app. If you send it, we receive your email address, message, any rating you include, and the app and Android versions when available. We use and keep correspondence as needed to respond, handle your request, or meet legal obligations.
 
+## Google Play Integrity checks
+
+To detect abuse, Armilla may request a Google Play Integrity check when verifying an Armilla Connected purchase or retrieving bank accounts, balances, or transactions. These checks run independently of usage analytics. Using your private ledger offline does not trigger a check.
+
+Armilla sends Google Play a cryptographic hash calculated from your account ID and the specific request. The hash lets Armilla check that the response belongs to that request without putting the raw account ID, purchase token, or bank details in the hash field. Google Play also processes app details such as the package, version, and signing certificate, Play licence status, and device security information including attestation certificates and tokens. Google says this data is encrypted and deleted after a fixed retention period. See [Google Play Integrity data practices](https://developer.android.com/google/play/integrity/terms#data-safety).
+
+Armilla’s service on Cloudflare sends the integrity token to Google for verification. Armilla may log the request category and a general result, such as whether Google recognised the app version. Armilla keeps no per-user integrity history and sends no verdict to usage analytics. These checks are for monitoring only. Armilla does not deny access based on the result, a missing token, a rooted device, or your choice of operating system.
+
 ## Backups and exports
 
 Armilla can create encrypted backups protected by a separate passphrase. Transaction CSV exports can be plain text or passphrase-protected. Armilla saves or shares the file where you choose. If you send a file to another app or cloud storage service, that service’s privacy practices apply. Keep the passphrase safe if you need to restore a protected file.
 
 ## Delete your online account
 
-**In Armilla:** Open **Settings → Online account → Delete account and online data** and confirm your identity. This removes your Armilla sign-in, @handle, connections, discovery settings, shared balance records, invitations, and referral codes and rewards. Shared Group history and the referral claim marker can remain as described above.
+**In Armilla:** Open **Settings → Online account → Delete account and online data** and confirm your identity. This removes your Armilla sign-in, @handle, connections, discovery settings, shared balance records, invitations, and referral codes and rewards. It also removes your household membership. Shared Group and household history and the referral claim marker can remain as described above.
 
 **Without the app:** [Email a request to delete your Armilla account](mailto:hugo.mpt.almeida@gmail.com?subject=Delete%20my%20Armilla%20account). Include the email address linked to the account. We may ask you to verify that you own it. Please leave out passwords, PINs, backup passphrases, and financial records.
 
 ### Delete online data and keep your account
 
-Open **Settings → Online account → Delete online data** and confirm your identity. This removes the online collaboration and referral data listed above and leaves shared groups. Your sign-in and @handle remain available. You can also [email a request to delete your online data](mailto:hugo.mpt.almeida@gmail.com?subject=Delete%20my%20Armilla%20online%20data) and specify that you want to keep the account.
+Open **Settings → Online account → Delete online data** and confirm your identity. This removes the online collaboration and referral data listed above and leaves shared groups and households. The same retention limits and last-member requirements apply. Your sign-in and @handle remain available. You can also [email a request to delete your online data](mailto:hugo.mpt.almeida@gmail.com?subject=Delete%20my%20Armilla%20online%20data) and specify that you want to keep the account.
 
 Armilla retains a technical record of an online data reset to prevent old devices from re-uploading deleted requests. On full account deletion, it retains a deletion record to prevent old sessions from resuming access. These records currently have no automatic expiry.
 
@@ -88,4 +106,4 @@ Depending on the law that applies, you may have the right to access, correct, er
 
 Armilla is not directed at children below the minimum age applicable in their country. If you believe a child has supplied personal data contrary to these requirements, contact us so we can review it.
 
-The date at the top identifies the latest version of this policy.
+The date and app version at the top identify this policy revision.
