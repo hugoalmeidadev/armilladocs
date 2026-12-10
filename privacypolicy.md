@@ -1,6 +1,6 @@
 # Armilla Privacy Policy
 
-Last updated 6 December 2026 (Armilla 0.16.0)
+Last updated 10 December 2026
 
 This policy covers Armilla, the Android personal finance app (`app.armilla.armilla`). Armilla’s developer is responsible for the processing described here and can be reached at [hugo.mpt.almeida@gmail.com](mailto:hugo.mpt.almeida@gmail.com).
 
@@ -56,13 +56,17 @@ When enabled, Armilla sends fixed events such as feature visits, setup milestone
 
 ## Optional bank sync
 
-Bank sync is read-only. If you use Armilla Connected, you can choose a supported bank, authorise access with the bank and select an account. You start each refresh. Armilla uses [YAXI](https://yaxi.tech/) to retrieve account details, booked balances and recent transactions. You can continue using your ledger without connecting a bank.
+Bank sync is an optional, read-only feature of Armilla Connected. You choose a supported bank and authorise access with that bank. Armilla uses [YAXI](https://yaxi.tech/) to retrieve account details, booked balances and recent transactions. You can refresh manually.
 
-**What leaves your phone.** Armilla sends your sign-in token and Google Play purchase token to Armilla’s services hosted on Cloudflare to verify your account and subscription with Firebase and Google Play. When you request transaction history, the bank sync service also receives the selected account’s full IBAN, currency and requested start date to sign a read-only request. It does not store the IBAN in its usage records. To enforce monthly limits, it stores a hash of your Armilla user ID, the month and a request count. It clears older months when it next reserves a request in a new month.
+**Automatic refresh.** On versions that offer it, automatic refresh is off by default. To enable it for a particular account, open **Accounts → Bank connections**, select the account, turn on **Automatic refresh** and approve recurring read access with your bank. Android then checks for transactions roughly once a day when a network connection is available, even while Armilla is closed or your ledger is locked. If the bank requires your approval again, automatic checks pause until you reconnect.
+
+**What leaves your phone.** For both manual and automatic requests, Armilla sends your sign-in token and, where applicable, a Google Play purchase token to Armilla’s services hosted on Cloudflare to verify your account and subscription with Firebase and Google Play. A request for transactions also sends the selected account’s full IBAN, currency and requested start date so the service can sign the read-only request. The service excludes the IBAN from its usage records. To enforce monthly limits, it stores a hash of your Armilla user ID, the month and a request count. It clears older months when it next reserves a request in a new month.
 
 **Bank access and diagnostics.** You sign in with your bank. YAXI processes banking data in an isolated computing environment and returns the results to your device. Armilla’s billing and bank sync servers do not receive your bank login credentials, balances or transaction history. YAXI creates a temporary encrypted diagnostic archive for each call. It may contain personal data. Sharing an archive with YAXI for support requires your informed consent. YAXI deletes shared archives when the issue is resolved or within 14 days, whichever comes first. See [YAXI’s diagnostic documentation](https://docs.yaxi.tech/diagnostics.html).
 
-**On your device.** If you link a bank account, the encrypted ledger remembers the bank name and ID, a hash based on the IBAN and currency, the last four characters of the IBAN, the linked Armilla account and review progress. Where imports are available, you review and confirm which transactions to save. Unlinking removes the saved link. It leaves imported Entries in your ledger and any bank authorisation in place. To revoke access, use your bank’s authorisation settings or contact your bank.
+**What stays on your phone.** The encrypted ledger keeps the bank name and ID, an account identifier derived from the IBAN and currency, the last four characters of the IBAN, the linked Armilla account and your review progress. The full IBAN used for refresh is kept in a device-only record. With automatic refresh enabled, Armilla also keeps the bank’s reusable authorisation, subscription proof where applicable, and transactions awaiting review in private storage encrypted with a key protected by Android Keystore. Armilla excludes these records and the full IBAN used for refresh from backups. To add downloaded transactions to your ledger, unlock Armilla, select **Review downloaded transactions** and confirm the Entries you want to save.
+
+**Stopping automatic refresh.** Turn off **Automatic refresh** for the account to stop scheduled checks and remove the saved authorisation and subscription proof used for them. Transactions already downloaded remain available for review. Unlinking the account removes the saved link and its pending downloads. Signing out of Armilla or erasing the ledger also clears the saved authorisation and pending downloads. Entries you already imported remain in your ledger when you unlink or sign out. To revoke the authorisation at your bank, use the bank’s access settings or contact the bank.
 
 ## Exchange rates and market prices
 
