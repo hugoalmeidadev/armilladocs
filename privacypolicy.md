@@ -1,12 +1,12 @@
 # Armilla Privacy Policy
 
-Last updated 10 December 2026
+Last updated 13 December 2026
 
-This policy covers Armilla, the Android personal finance app (`app.armilla.armilla`). Armilla’s developer is responsible for the processing described here and can be reached at [hugo.mpt.almeida@gmail.com](mailto:hugo.mpt.almeida@gmail.com).
+This policy covers Armilla for Android (`app.armilla.armilla`) and device sync with Armilla Desktop for Windows. Armilla’s developer is responsible for the processing described here and can be reached at [hugo.mpt.almeida@gmail.com](mailto:hugo.mpt.almeida@gmail.com).
 
 ## Your private ledger
 
-You can use Armilla’s private ledger without creating an online account. Accounts, transactions, balances, budgets, investments, assets, Payables & Receivables, and their attachments stay in the app’s private storage on your device. Signing in leaves the private ledger on your device. If you choose to share records or connect a bank, the information described below leaves your device for those features. Receipt scanning recognises text on your device. Armilla does not send your receipts to a remote scanning service.
+You can use Armilla’s private ledger without creating an online account. Accounts, transactions, balances, budgets, investments, assets, Payables & Receivables, and their attachments stay in the app’s private storage on your device. Signing in leaves the private ledger on your device. If you choose to sync devices, share records or connect a bank, the information described below leaves your device for those features. Receipt scanning recognises text on your device. Armilla does not send your receipts to a remote scanning service.
 
 Armilla encrypts its ledger database with SQLCipher. Your PIN helps protect the database key and is separate from your optional online account password. If you enable biometric unlock, Android verifies your fingerprint or face and controls access to the key through Android Keystore. Armilla does not receive your biometric data. The developer cannot recover your private ledger or PIN.
 
@@ -16,17 +16,31 @@ If you create an online Armilla account, Google Firebase Authentication processe
 
 We use this information to provide and secure the online services you choose, including sign-in, email verification, and password reset. Your Armilla @handle, account ID, and a hash of your email address can be stored in Cloud Firestore so Armilla can reserve your handle and associate it with the correct account. We keep this sign-in and handle information while your account exists. Google’s service logs follow Google’s retention schedules. Firestore stores the collaboration and referral records described below in Belgium. See [Delete your online account](#delete-your-online-account) for deletion options.
 
+## Optional device sync
+
+On supported versions, you can pair one Android phone with one Windows PC in **Settings → Device sync**. Both devices use the same encrypted backup as a starting point. Keep the backup, its passphrase and the pairing code private. Wi-Fi and USB transfer encrypted changes directly between the devices while both ledgers are open. Local sync works without an online account.
+
+**Cloud sync with Armilla Connected** is off by default. If you enable it, your devices can exchange changes at different times. Each device syncs while Armilla is open, online and unlocked. With automatic sync enabled, it checks on return to the app, after edits and periodically while in use. You can also sync manually.
+
+**What travels between devices.** Eligible Cash In, Cash Out and transfer changes include edits and deletions. The encrypted content can include amounts, currencies, dates, descriptions, notes, account, category, Party and Tag references, and identifiers used to match changes or resolve conflicts. Device sync excludes the backup file and attachments. Only the paired devices hold the keys to read these changes. Neither your PIN nor your backup passphrase is sent to the sync service.
+
+**What the service processes.** To verify access, the phone sends Armilla’s service on Cloudflare a Firebase sign-in token and, where applicable, a Google Play purchase token. The PC uses a separate credential for this pairing. To route changes and prevent duplicate deliveries, the service stores encrypted changes, a pseudonymous pairing identifier, hashes of the account ID and PC credential, delivery identifiers, sender device type and expiry times. Network requests also expose technical information such as IP addresses, timing and message size. The service cannot read the encrypted Entries.
+
+**Retention and controls.** The active queue removes each encrypted packet when the receiving device confirms it saved the changes or after seven days, whichever comes first. The sending device can resend outstanding changes after expiry. Pairing metadata expires 30 days after activation or the last renewal. Cloudflare’s [point-in-time recovery](https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/) can retain earlier encrypted content and metadata in recovery history for up to 30 additional days.
+
+Pausing automatic sync or signing out on the phone can leave changes waiting for delivery. To revoke access for both devices and clear the active queue, use **Settings → Device sync → Cloud → Disconnect cloud sync** while online. Forgetting the pairing only on an offline device cannot withdraw a pending delivery. Deleting your online data or online account also clears the active cloud pairing and queue. These actions leave Entries already saved on either device in place.
+
 ## Connections and shared balances
 
 Connections are optional. If you enable discovery by @handle, signed-in users can find your exact handle and send a connection request. Armilla stores the account IDs, handle, and request status needed to manage that connection.
 
 In builds with online balance sharing, you can separately choose to be found by exact email and check a contact you select. Armilla sends a hash of the selected email address to Firestore for that lookup. The discovery directory stores a hash of the email address and the account ID for people who opt in. Your address book stays on your device.
 
-When you choose to share a payable, receivable or payment, Firestore stores the parties’ account IDs, the sender’s @handle or verified email, the direction, amount, currency, date, and confirmation status. The other participant can see the shared details and respond. Categories, private notes, local payment accounts, and each person’s private ledger stay on their device. Optional shared activity alerts check for updates in the background. The Android alert itself contains no names or amounts.
+When you choose to share a payable, receivable or payment, Firestore stores the parties’ account IDs, the sender’s @handle or verified email, the direction, amount, currency, date, and confirmation status. The other participant can see the shared details and respond. Other participants do not receive your categories, private notes, local payment accounts or private ledger through this feature. Optional shared activity alerts check for updates in the background. The Android alert itself contains no names or amounts.
 
 ## Shared Groups
 
-Where this feature is available, joining or creating a Shared Group is optional. Firestore stores the group name, membership, display names, invitations, expenses you choose to publish, and repayment records. A shared expense can include its label, date, amount, currency, payer, and members’ shares. Group members can see their group’s shared history. The original Entry ID, payment account, private notes, Tags, and attachments stay in your local ledger.
+Where this feature is available, joining or creating a Shared Group is optional. Firestore stores the group name, membership, display names, invitations, expenses you choose to publish, and repayment records. A shared expense can include its label, date, amount, currency, payer, and members’ shares. Group members can see their group’s shared history. Armilla excludes the original Entry ID, payment account, private notes, Tags and attachments from the shared Group record.
 
 We use this information to operate groups, manage invitations and access, calculate shared balances, and record repayments. If you delete your online data or account, we remove your group access, account links, and group display name. Shared expense labels and repayment history can remain for other members to maintain their records. Your participant name is shown as **Former member**.
 
@@ -62,7 +76,7 @@ Bank sync is an optional, read-only feature of Armilla Connected. You choose a s
 
 **What leaves your phone.** For both manual and automatic requests, Armilla sends your sign-in token and, where applicable, a Google Play purchase token to Armilla’s services hosted on Cloudflare to verify your account and subscription with Firebase and Google Play. A request for transactions also sends the selected account’s full IBAN, currency and requested start date so the service can sign the read-only request. The service excludes the IBAN from its usage records. To enforce monthly limits, it stores a hash of your Armilla user ID, the month and a request count. It clears older months when it next reserves a request in a new month.
 
-**Bank access and diagnostics.** You sign in with your bank. YAXI processes banking data in an isolated computing environment and returns the results to your device. Armilla’s billing and bank sync servers do not receive your bank login credentials, balances or transaction history. YAXI creates a temporary encrypted diagnostic archive for each call. It may contain personal data. Sharing an archive with YAXI for support requires your informed consent. YAXI deletes shared archives when the issue is resolved or within 14 days, whichever comes first. See [YAXI’s diagnostic documentation](https://docs.yaxi.tech/diagnostics.html).
+**Bank access and diagnostics.** You sign in with your bank. YAXI processes banking data in an isolated computing environment and returns the results to your device. During bank sync, Armilla’s billing and bank sync services do not receive your bank login credentials, balances or transaction history. YAXI creates a temporary encrypted diagnostic archive for each call. It may contain personal data. Sharing an archive with YAXI for support requires your informed consent. YAXI deletes shared archives when the issue is resolved or within 14 days, whichever comes first. See [YAXI’s diagnostic documentation](https://docs.yaxi.tech/diagnostics.html).
 
 **What stays on your phone.** The encrypted ledger keeps the bank name and ID, an account identifier derived from the IBAN and currency, the last four characters of the IBAN, the linked Armilla account and your review progress. The full IBAN used for refresh is kept in a device-only record. With automatic refresh enabled, Armilla also keeps the bank’s reusable authorisation, subscription proof where applicable, and transactions awaiting review in private storage encrypted with a key protected by Android Keystore. Armilla excludes these records and the full IBAN used for refresh from backups. To add downloaded transactions to your ledger, unlock Armilla, select **Review downloaded transactions** and confirm the Entries you want to save.
 
@@ -94,13 +108,13 @@ Armilla can create encrypted backups protected by a separate passphrase. Transac
 
 ## Delete your online account
 
-**In Armilla:** Open **Settings → Online account → Delete account and online data** and confirm your identity. This removes your Armilla sign-in, @handle, connections, discovery settings, shared balance records, invitations, and referral codes and rewards. It also removes your household membership. Shared Group and household history and the referral claim marker can remain as described above.
+**In Armilla:** Open **Settings → Online account → Delete account and online data** and confirm your identity. This removes your Armilla sign-in, @handle, connections, discovery settings, shared balance records, invitations, and referral codes and rewards. It also removes your household membership, [cloud sync pairing and pending deliveries](#optional-device-sync). Shared Group and household history and the referral claim marker can remain as described above.
 
 **Without the app:** [Email a request to delete your Armilla account](mailto:hugo.mpt.almeida@gmail.com?subject=Delete%20my%20Armilla%20account). Include the email address linked to the account. We may ask you to verify that you own it. Please leave out passwords, PINs, backup passphrases, and financial records.
 
 ### Delete online data and keep your account
 
-Open **Settings → Online account → Delete online data** and confirm your identity. This removes the online collaboration and referral data listed above and leaves shared groups and households. The same retention limits and last-member requirements apply. Your sign-in and @handle remain available. You can also [email a request to delete your online data](mailto:hugo.mpt.almeida@gmail.com?subject=Delete%20my%20Armilla%20online%20data) and specify that you want to keep the account.
+Open **Settings → Online account → Delete online data** and confirm your identity. This clears your [cloud sync pairing and pending deliveries](#optional-device-sync), removes the online collaboration and referral data listed above, and leaves shared groups and households. The same retention limits and last-member requirements apply. Your sign-in and @handle remain available. You can also [email a request to delete your online data](mailto:hugo.mpt.almeida@gmail.com?subject=Delete%20my%20Armilla%20online%20data) and specify that you want to keep the account.
 
 Armilla retains a technical record of an online data reset to prevent old devices from re-uploading deleted requests. On full account deletion, it retains a deletion record to prevent old sessions from resuming access. These records currently have no automatic expiry.
 
@@ -112,4 +126,4 @@ Depending on the law that applies, you may have the right to access, correct, er
 
 Armilla is not directed at children below the minimum age applicable in their country. If you believe a child has supplied personal data contrary to these requirements, contact us so we can review it.
 
-The date and app version at the top identify this policy revision.
+The date at the top identifies this policy revision.
